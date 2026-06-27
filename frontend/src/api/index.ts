@@ -100,3 +100,9 @@ export const reportsApi = {
   export: (type: string, format: string, year?: number) =>
     api.get('/reports/export', { params: { type, format, year }, responseType: 'blob' }),
 };
+
+export const backupApi = {
+  getSummary: () => api.get('/backup/summary'),
+  export: () => api.get('/backup/export', { responseType: 'blob' }),
+  restore: (data: object) => api.post('/backup/restore', data),
+};

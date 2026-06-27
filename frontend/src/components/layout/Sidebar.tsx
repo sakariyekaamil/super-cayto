@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Package, Tags, Truck, Users, ShoppingCart,
-  CreditCard, ShoppingBag, UserCog, DollarSign, FileText, Settings, UserPlus, X,
+  CreditCard, ShoppingBag, UserCog, DollarSign, FileText, Settings, UserPlus, X, Database,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { useAuthStore } from '../../store';
@@ -60,6 +60,7 @@ const navSections: NavSection[] = [
     title: 'System',
     items: [
       { to: '/users', label: 'Users', icon: <UserPlus size={20} />, roles: ['ADMIN'] },
+      { to: '/backup', label: 'Backup', icon: <Database size={20} />, roles: ['ADMIN'] },
       { to: '/settings', label: 'Settings', icon: <Settings size={20} />, roles: ['ADMIN', 'MANAGER', 'CASHIER'] },
     ],
   },
@@ -96,10 +97,15 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
       >
-        <div className="flex items-center justify-between border-b border-brand-deep px-5 py-6">
-          <div>
-            <h1 className="text-xl font-bold text-brand-primary">Alraxma</h1>
-            <p className="text-xs text-ui-card/70">Supermarket System</p>
+        <div className="flex items-center justify-between border-b border-brand-deep px-5 py-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary/20">
+              <ShoppingCart size={22} className="text-brand-primary" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold text-brand-primary">Alraxma</h1>
+              <p className="text-xs text-ui-card/70">Supermarket System</p>
+            </div>
           </div>
           <button
             onClick={onClose}
@@ -110,10 +116,10 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-7 overflow-y-auto px-4 py-5">
+        <nav className="scrollbar-hide flex-1 space-y-7 overflow-y-auto px-5 py-5">
           {visibleSections.map((section) => (
             <div key={section.title}>
-              <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-ui-card/50">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ui-card/50">
                 {section.title}
               </p>
               <div className="space-y-1.5">
@@ -124,7 +130,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                     onClick={onClose}
                     className={({ isActive }) =>
                       clsx(
-                        'flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors',
+                        'flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors',
                         isActive
                           ? 'bg-brand-primary text-white shadow-sm'
                           : 'text-ui-card hover:bg-brand-deep hover:text-white'

@@ -16,6 +16,7 @@ import SalaryPaymentsPage from './pages/SalaryPaymentsPage';
 import ReportsPage from './pages/ReportsPage';
 import UsersPage from './pages/UsersPage';
 import SettingsPage from './pages/SettingsPage';
+import BackupPage from './pages/BackupPage';
 
 function App() {
   const authenticated = useAuthStore((s) => s.isAuthenticated());
@@ -42,6 +43,7 @@ function App() {
             <Route path="/employees" element={<EmployeesPage />} />
             <Route path="/salary-payments" element={<SalaryPaymentsPage />} />
             <Route path="/users" element={<UsersPage />} />
+            <Route path="/backup" element={<BackupPage />} />
           </Route>
           <Route path="/settings" element={<SettingsPage />} />
         </Route>

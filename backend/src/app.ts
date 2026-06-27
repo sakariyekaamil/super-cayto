@@ -13,6 +13,7 @@ import employeeRoutes from './routes/employeeRoutes';
 import salaryPaymentRoutes from './routes/salaryPaymentRoutes';
 import dashboardRoutes from './routes/dashboardRoutes';
 import reportRoutes from './routes/reportRoutes';
+import backupRoutes from './routes/backupRoutes';
 import { errorHandler, notFound } from './middleware/errorHandler';
 
 dotenv.config();
@@ -20,7 +21,7 @@ dotenv.config();
 const app = express();
 
 app.use(cors({ origin: true, credentials: true }));
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));
 
 app.get('/api/health', (_req, res) => res.json({ success: true, message: 'Alraxma API is running' }));
 
@@ -36,6 +37,7 @@ app.use('/api/employees', employeeRoutes);
 app.use('/api/salary-payments', salaryPaymentRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/backup', backupRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
